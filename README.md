@@ -1,6 +1,23 @@
-# soroban-IDVerifier-It
+# IdVerifier
 
-Minimal proof-of-concept to link a Stellar Freighter wallet and store an identity document hash on Soroban Testnet.
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Network](https://img.shields.io/badge/network-Soroban%20Testnet-orange.svg)](#)
+
+**IdVerifier** is a minimal proof-of-concept for anchoring proof of an identity document's existence on the Stellar network — without ever putting the identity data itself on-chain.
+
+### The problem
+
+Verifying that a document existed at a given point in time, and that it hasn't been altered since, normally requires trusting a centralized registry: a notary, a database, a company. That registry can be tampered with, taken offline, or simply disappear. At the same time, you can't just publish identity documents to a public blockchain — that would be a permanent, world-readable privacy disaster.
+
+### The approach
+
+IdVerifier splits the two concerns:
+
+1. **Privacy stays local.** The identity payload is hashed with SHA-256 entirely in the browser. The raw document/string never leaves the client and is never transmitted or stored anywhere.
+2. **Proof goes on-chain.** Only the resulting 32-byte hash is written to a Soroban smart contract, address-linked to the wallet that submitted it. Anyone can later verify that *a* document matching that hash existed and was attested by that wallet at that time — without learning anything about the document's contents.
+
+This repo is a **Testnet-only proof of concept**, not an audited, production-ready identity system — see [Security](#security) before using it for anything beyond experimentation.
 
 > **Help wanted!** This project is open to contributions. See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to get involved.
 
@@ -10,6 +27,7 @@ Minimal proof-of-concept to link a Stellar Freighter wallet and store an identit
 - [Architecture](#architecture)
 - [Soroban Contract](#soroban-contract)
 - [Development](#development)
+- [Security](#security)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -135,6 +153,10 @@ soroban-IDVerifier-It/
 └── tsconfig.json        # TypeScript configuration
 ```
 
+## Security
+
+This is a Testnet proof of concept and **has not been audited**. Do not submit real identity data, and do not treat the deployed contract as production-grade. See [SECURITY.md](./SECURITY.md) for the project's supported scope, known limitations, and how to report a vulnerability.
+
 ## Contributing
 
 We welcome contributions from the community! Whether it's bug fixes, new features, documentation improvements, or even just asking questions—we appreciate it all.
@@ -142,7 +164,7 @@ We welcome contributions from the community! Whether it's bug fixes, new feature
 ### Getting Started with Contributing
 
 1. Read our [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed guidelines
-2. Check for [open issues](https://github.com/emteebug/soroban-IDVerifier-It/issues) or create a new one
+2. Check for [open issues](https://github.com/emteebug12-jpg/Soroban-IdVerify-It/issues) or create a new one
 3. Fork the repository and create a feature branch
 4. Make your changes and test thoroughly
 5. Submit a Pull Request with a clear description
@@ -168,6 +190,7 @@ We welcome contributions from the community! Whether it's bug fixes, new feature
 - Ensure you have a deployed contract ID before running the frontend
 - Both frontend and contract follow their respective community best practices
 - Review the [CONTRIBUTING.md](./CONTRIBUTING.md) guide for development practices
+- Review [SECURITY.md](./SECURITY.md) before deploying beyond Testnet or handling real user data
 
 ## License
 
